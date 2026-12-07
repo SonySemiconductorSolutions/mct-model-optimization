@@ -14,7 +14,8 @@ jobs:
     # Run common tests across Python 3.10, 3.11, and 3.12.
     # Verify PuLP 3.x compatibility on Python 3.10/3.11 and PuLP 4.x compatibility on Python 3.12.
     # Include NumPy regression tests, excluding NumPy 2.4 on Python 3.10.
-    runs-on: ubuntu-latest
+    # ONNX Runtime 1.15/1.16 failed to load on Ubuntu 26.04, so we use Ubuntu 24.04 instead.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
