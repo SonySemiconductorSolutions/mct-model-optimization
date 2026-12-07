@@ -77,7 +77,7 @@ body:
     id: reproducable-code
     attributes:
       label: Code to reproduce the issue
-      description: Provide a code to generate the problem. Please provide a minimal snippet as possible to help us solve it efficiently. If possible, please share a link to Colab/Jupyter/any notebook.
+      description: Provide a code to generate the problem. Please provide a minimal snippet as possible to help us solve it efficiently. If possible, please share a link to Jupyter/any notebook.
       placeholder:
       value:
       render: python
