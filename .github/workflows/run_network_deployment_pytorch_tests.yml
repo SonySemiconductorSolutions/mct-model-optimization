@@ -19,7 +19,8 @@ on:
 
 jobs:
   run-tests:
-    runs-on: ubuntu-latest
+    # ONNX Runtime 1.15/1.16 failed to load on Ubuntu 26.04, so we use Ubuntu 24.04 instead.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: Install Python 3

@@ -14,7 +14,8 @@ concurrency:
 jobs:
   link-checker:
     if: github.repository == 'SonySemiconductorSolutions/mct-model-optimization'
-    runs-on: ubuntu-latest
+    # ONNX Runtime 1.15/1.16 failed to load on Ubuntu 26.04, so we use Ubuntu 24.04 instead.
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     steps:
