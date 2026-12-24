@@ -17,20 +17,23 @@ import numpy as np
 import torch
 from torch.nn import Conv2d
 from model_compression_toolkit.core.common import BaseNode
-from model_compression_toolkit.core.common.graph.graph_matchers import NodeOperationMatcher
+from model_compression_toolkit.core.common.graph.graph_matchers import NodeOperationMatcher, NodeFrameworkAttrMatcher
+from model_compression_toolkit.core.common.matchers.node_matcher import BaseNodeMatcher
 from model_compression_toolkit.core.common.substitutions.residual_collapsing import ResidualCollapsing
-from model_compression_toolkit.core.pytorch.constants import KERNEL
+from model_compression_toolkit.core.pytorch.constants import KERNEL, GROUPS
 from model_compression_toolkit.logger import Logger
 
 
-def residual_collapsing_node_matchers() -> Tuple[NodeOperationMatcher, NodeOperationMatcher]:
+def residual_collapsing_node_matchers() -> Tuple[BaseNodeMatcher, NodeOperationMatcher]:
     """
     Function generates matchers for matching:
     (Conv2D, Add)[activation=linear] -> Conv2D.
+    Only Conv2D nodes with groups == 1 are matched, since the collapsing
+    assumes a non-grouped convolution kernel.
     Returns:
         Matcher for Conv2D node and Add node
     """
-    first_node = NodeOperationMatcher(Conv2d)
+    first_node = NodeOperationMatcher(Conv2d) & NodeFrameworkAttrMatcher(GROUPS, 1)
     second_node = NodeOperationMatcher(torch.add)
     return first_node, second_node
 
